@@ -1,0 +1,71 @@
+---
+title: "mc451 Reflection Journal (Week 07, 2025-10-03)"
+format:
+  html: default
+  pdf: default
+params:
+  course: "mc451"
+  week: "07"
+  date: "2025-10-03"
+  word_min: 250
+  word_max: 300
+  p1: 'The chapter opens with the story of John Snow and the Broad Street pump—an example of how sampling can reveal powerful truths about a whole system. Reflect on a time you formed a strong opinion or insight based on a small piece of evidence (e.g., a social media post, a conversation, a single article). Was that sample representative of the broader reality? What does this example teach you about the risks or rewards of inference from a small sample?'
+  p2: 'Imagine you are planning a study on how college students interact with AI tools like ChatGPT. Would you choose a probability sampling method or a non-probability one? Why? Consider your research goals—do you want to generalize to all college students or understand a specific group more deeply? Explain your choice and what trade-offs it involves in terms of access, time, cost, and generalizability.'
+  p3: 'Much of today’s research relies on digital data—tweets, posts, videos, and online surveys. This chapter explains how population bias, self-selection bias, and data availability bias can distort digital research. Choose one of these forms of bias and describe how it might affect a study of online news consumption or streaming habits. What could a researcher do to acknowledge or reduce that bias?'
+---
+**Course:** mc451  |  **Week/Chapter:** 07  |  **Date:** 2025-10-03
+
+
+## Choose **one** prompt to answer
+
+> **Prompt A:** `r params$p1`
+
+---
+
+## Response
+
+<!-- RESPONSE-START -->
+
+A lot of people rely on word of mouth to judge media franchises without consuming all of it themselves, which I have also done on occasion. Steam reviews are known to be quite hyperbolic, comedic, or not even really related to actually “reviewing“ the game. The few that are usually have come from templates to make the review process easier, and the very limited amount that are passionate about the game tends to get buried. However, they remain good at gauging the sentiment around a game, remaining important despite all of the usual shenanigans that come with them. Thus, they’re not a true indicator of whether you should purchase a game unless it’s mixed or below. I judged Armored Core 6 by this, trying to gauge whether or not I would really enjoy the title myself. The small sample I saw of reviews that were helpful weren’t incredibly insightful or coming from clearly biased players getting frustrated at the game‘s difficulty. Even word of mouth from a friend who sang the game‘s praises didn’t really prepare me for it. So, keeping in mind steam‘s generous refund policy, I purchased it not knowing whether I would truly enjoy it for myself. However, the game quickly became a favorite. I would have never gathered that from just a small sample of reviews. The same goes for Peak, a climbing game that came out recently. Everything pointed to the game being quite fun with friends, and yet when I tried it I couldn’t force myself to enjoy it. Absolutely it wasn’t for me, and no review or friend who enjoyed it indicated what the potential issues could have been either. Again, steam with its generous refund policy came in to save me. 
+
+<!-- RESPONSE-END -->
+
+---
+
+## Word Count & Range Check
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+get_response_text <- function() {
+  f <- knitr::current_input()
+  if (is.null(f) || !file.exists(f)) return("")
+  x <- readLines(f, warn = FALSE)
+  # Find the lines that EXACTLY match the start/end markers
+  s <- grep("^<!-- RESPONSE-START -->$", x)
+  e <- grep("^<!-- RESPONSE-END -->$", x)
+  if (length(s) != 1 || length(e) != 1 || e <= s) return("")
+  paste(x[(s + 1L):(e - 1L)], collapse = "\n")
+}
+count_words <- function(txt) {
+  # Remove code blocks and inline code before counting
+  txt <- gsub("```[\\s\\S]*?```", " ", txt, perl = TRUE)
+  txt <- gsub("`[^`]*`", " ", txt, perl = TRUE)
+  # Keep letters, numbers, spaces, hyphens, and apostrophes
+  txt <- gsub("[^\\p{L}\\p{N}\\s'-]", " ", txt, perl = TRUE)
+  # Split by whitespace and count non-empty words
+  words <- unlist(strsplit(txt, "\\s+", perl = TRUE))
+  words <- words[nzchar(words)]
+  length(words)
+}
+txt <- get_response_text()
+n <- count_words(txt)
+minw <- as.integer(params$word_min)
+maxw <- as.integer(params$word_max)
+in_range <- n >= minw && n <= maxw
+cat(sprintf("**Word count:** %d  \n", n))
+cat(sprintf("**Required range (%s):** %d–%d words  \n",
+            toupper(params$course), minw, maxw))
+cat(if (in_range) "**Status:** ✅ In range\n" else "**Status:** ❌ Out of range\n")
+```

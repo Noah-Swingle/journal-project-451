@@ -1,0 +1,71 @@
+---
+title: "mc451 Reflection Journal (Week 03, 2025-09-05)"
+format:
+  html: default
+  pdf: default
+params:
+  course: "mc451"
+  week: "03"
+  date: "2025-09-05"
+  word_min: 250
+  word_max: 300
+  p1: 'Choose either the Nazi medical experiments or the Tuskegee syphilis study and reflect on what that case teaches us about the need for ethical safeguards in research. Why do you think these events had such a lasting impact on how research is conducted today? How might studying these cases shape your behavior as a future researcher?'
+  p2: 'Imagine you are researching a public social media platform like X (formerly Twitter), Reddit, or TikTok. Would you consider the content you’re analyzing to be public or private? Would you need to obtain informed consent? Why or why not? Reflect on the ethical gray areas that emerge in digital research and how you would navigate them.'
+  p3: 'Think ahead to a study you might conduct as part of this course. What would it look like to fully honor the principles of respect for persons, beneficence, and justice in your research? Identify at least one concrete action you would take during your study’s design or data collection to uphold each of these three ethical principles.'
+---
+**Course:** mc451  |  **Week/Chapter:** 03  |  **Date:** 2025-09-05
+
+
+## Choose **one** prompt to answer
+
+> **Prompt B:** `r params$p2`
+
+---
+
+## Response
+
+<!-- RESPONSE-START -->
+
+Researching using social medias is a questionable grey area, since it breaches on a lot of privacy laws and ethics. Nothing is truly private once posted, so instead one might have to look at the context and intended audience of the post. Public accounts are intended for a public forum, but some smaller accounts never consider the fact they may get shoved into the limelight by something randomly. The content is by nature not truly private, so using it as research data would be morally dubious at best. However, it’s a different story with private accounts. Those have information that may be more closely guarded and respected, like personal details or sensitive information. Those I would consider private under most cases. However, calling it all private and untouchable data would also be a lie since you can typically find front facing statistics from private accounts. Where I would consider a total line being crossed is using social engineering to access said data, getting through to information for research in deceitful way. Grey areas get introduced with the context of finding sensitive information on more public accounts, or using those details to get more information you wouldn’t have otherwise had. For private accounts or details, you would need explicit informed consent of the research and it’s purpose. For a public account with no sensitive information, I don’t think informed consent would be required, but strongly recommended. But discretion would be heavily applied to all cases, as no account has everything covered properly. 
+
+<!-- RESPONSE-END -->
+
+---
+
+## Word Count & Range Check
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+get_response_text <- function() {
+  f <- knitr::current_input()
+  if (is.null(f) || !file.exists(f)) return("")
+  x <- readLines(f, warn = FALSE)
+  # Find the lines that EXACTLY match the start/end markers
+  s <- grep("^<!-- RESPONSE-START -->$", x)
+  e <- grep("^<!-- RESPONSE-END -->$", x)
+  if (length(s) != 1 || length(e) != 1 || e <= s) return("")
+  paste(x[(s + 1L):(e - 1L)], collapse = "\n")
+}
+count_words <- function(txt) {
+  # Remove code blocks and inline code before counting
+  txt <- gsub("```[\\s\\S]*?```", " ", txt, perl = TRUE)
+  txt <- gsub("`[^`]*`", " ", txt, perl = TRUE)
+  # Keep letters, numbers, spaces, hyphens, and apostrophes
+  txt <- gsub("[^\\p{L}\\p{N}\\s'-]", " ", txt, perl = TRUE)
+  # Split by whitespace and count non-empty words
+  words <- unlist(strsplit(txt, "\\s+", perl = TRUE))
+  words <- words[nzchar(words)]
+  length(words)
+}
+txt <- get_response_text()
+n <- count_words(txt)
+minw <- as.integer(params$word_min)
+maxw <- as.integer(params$word_max)
+in_range <- n >= minw && n <= maxw
+cat(sprintf("**Word count:** %d  \n", n))
+cat(sprintf("**Required range (%s):** %d–%d words  \n",
+            toupper(params$course), minw, maxw))
+cat(if (in_range) "**Status:** ✅ In range\n" else "**Status:** ❌ Out of range\n")
+```

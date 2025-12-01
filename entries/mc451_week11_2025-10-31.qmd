@@ -1,0 +1,72 @@
+---
+title: "mc451 Reflection Journal (Week 11, 2025-10-31)"
+format:
+  html: default
+  pdf: default
+params:
+  course: "mc451"
+  week: "11"
+  date: "2025-10-31"
+  word_min: 250
+  word_max: 300
+  p1: 'Think about a media environment you engage with regularly—TikTok, news headlines, TV dramas, YouTube comments, etc. Choose one and describe a research question that could be answered through content analysis. What would you want to measure? Would you be more interested in manifest content (what’s there) or latent content (the underlying tone or message), and why?'
+  p2: 'Manual coding offers nuance; automated coding provides scale. Reflect on a situation where you believe a manual approach would be necessary despite being more time-consuming. Then, describe another situation where automation would be the better choice. What do your examples reveal about the limits and strengths of each?'
+  p3: 'When researchers assign meaning to words or visuals, especially in latent coding or sentiment analysis, they make interpretive choices. What risks might arise from misclassifying tone, intent, or topic? Why is coder training—or model training—so essential to ensure fairness, especially when analyzing issues involving identity, politics, or public opinion?'
+---
+**Course:** mc451  |  **Week/Chapter:** 11  |  **Date:** 2025-10-31
+
+
+## Choose **one** prompt to answer
+
+> **Prompt A:** `r params$p1`
+
+
+---
+
+## Response
+
+<!-- RESPONSE-START -->
+
+YouTube comments are continually some of the worst forums on the internet for wider interaction, and especially YouTube live chat. I would question why YouTube comments are so much more toxic than something like twitch. It would be easy to bring up a streamer who multistreams to both YouTube, Twitch and potentially other platforms and compare the comments between them. What ratio is positive to negative? How many are relating to the subject at hand? Is the demographic different between the two? But arguably more important is the latent content, because it has far more meaning when actually interacting with said livestream. Is the chat talking more at, around or with the streamer? What‘s the interaction compared between chats? Does the steamer respond differently to different platforms? How so? Is moderation different from them? Is the community on each platform different? I know from personal experience, YouTube chat tends to be less moderated and a lot more unhinged; especially on official streams. This could be due to the site not having as robust moderation and community tools, wider user base, discoverability issues, less interactivity, etc. All these matter when multistreaming, as I‘ve even come across steamers who have text to speech enabled for a specific platform only, not including donations or bits. Why has it enabled one platform? Compatibility? Community? There’s a lot of underlying things that go beyond just typical content moderation that interest me here. I suspect it’s a combination of a lot of these things, but mostly the difference in features of the sites. 
+
+<!-- RESPONSE-END -->
+
+---
+
+## Word Count & Range Check
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+get_response_text <- function() {
+  f <- knitr::current_input()
+  if (is.null(f) || !file.exists(f)) return("")
+  x <- readLines(f, warn = FALSE)
+  # Find the lines that EXACTLY match the start/end markers
+  s <- grep("^<!-- RESPONSE-START -->$", x)
+  e <- grep("^<!-- RESPONSE-END -->$", x)
+  if (length(s) != 1 || length(e) != 1 || e <= s) return("")
+  paste(x[(s + 1L):(e - 1L)], collapse = "\n")
+}
+count_words <- function(txt) {
+  # Remove code blocks and inline code before counting
+  txt <- gsub("```[\\s\\S]*?```", " ", txt, perl = TRUE)
+  txt <- gsub("`[^`]*`", " ", txt, perl = TRUE)
+  # Keep letters, numbers, spaces, hyphens, and apostrophes
+  txt <- gsub("[^\\p{L}\\p{N}\\s'-]", " ", txt, perl = TRUE)
+  # Split by whitespace and count non-empty words
+  words <- unlist(strsplit(txt, "\\s+", perl = TRUE))
+  words <- words[nzchar(words)]
+  length(words)
+}
+txt <- get_response_text()
+n <- count_words(txt)
+minw <- as.integer(params$word_min)
+maxw <- as.integer(params$word_max)
+in_range <- n >= minw && n <= maxw
+cat(sprintf("**Word count:** %d  \n", n))
+cat(sprintf("**Required range (%s):** %d–%d words  \n",
+            toupper(params$course), minw, maxw))
+cat(if (in_range) "**Status:** ✅ In range\n" else "**Status:** ❌ Out of range\n")
+```

@@ -1,0 +1,72 @@
+---
+title: "mc451 Reflection Journal (Week 10, 2025-10-24)"
+format:
+  html: default
+  pdf: default
+params:
+  course: "mc451"
+  week: "10"
+  date: "2025-10-24"
+  word_min: 250
+  word_max: 300
+  p1: 'Think of a headline or news story you’ve seen that claims one thing causes another (e.g., "Teens who use social media are more likely to be depressed"). Based on what you''ve learned in this chapter, explain why this claim may or may not be valid. What type of research design would be necessary to make such a claim confidently?'
+  p2: 'Choose a communication-related research question you’re interested in (e.g., “Does political meme exposure influence voting confidence?”). Then briefly describe how you might set up a simple experiment to test that question. What would you manipulate? What would you measure? How would random assignment help strengthen your conclusions?'
+  p3: 'Experiments often require researchers to deceive participants or control aspects of their environment. Reflect on how you feel about that. Do you think the benefits of experimental knowledge are worth these trade-offs? What would be essential to include in your debrief if you had to deceive participants in your study?'
+---
+**Course:** mc451  |  **Week/Chapter:** 10  |  **Date:** 2025-10-24
+
+
+## Choose **one** prompt to answer
+
+
+> **Prompt C:** `r params$p3`
+
+---
+
+## Response
+
+<!-- RESPONSE-START -->
+
+Removing things from the test is a natural part of data collection, ensuring clean information with minimal scrubbing needed. It’s a measure to ensure that the experiment can be recreated precisely, so others can verify the results of findings. It can also lead to displeasure in participants, even when done in ethical ways for a study. The benefits of experimental knowledge are valuable for the progression of science, but the human cost is always one to be considered. Ethics is supposed to be the driving force behind the limits of what experiments can be, using things like clinical trials or simulations to aid in the process. Some studies also require deceiving participants to get needed results, which also heavily falls into question ethically. Whether the information is harmful, has lasting effects, changes perceptions, etc. can create dubious situations in the name of research. Having to inform a participant afterwards they’ve been deceived is necessary, but in cases where ethics are called into question with lasting effects, it may not be enough. It’s essential that after data collection is finished that the participants are made fully and explicitly aware of what the study actually entailed, with the purpose of the study explained as well. This can help rationalize a lot of things but not justify them. Like the experiment where an authority figure was telling a participant to shock a subject repeatedly with increasing strength; nobody declined until the very last level where even they thought it would be too extreme. They were deceived, as they could have left at any time and refused, but none did until several shocks into the experiment . Knowledge that they could have stopped at any point wouldn’t justify what they did, but the explanation on the power of an authority figure would rationalize it.  
+
+<!-- RESPONSE-END -->
+
+---
+
+## Word Count & Range Check
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+get_response_text <- function() {
+  f <- knitr::current_input()
+  if (is.null(f) || !file.exists(f)) return("")
+  x <- readLines(f, warn = FALSE)
+  # Find the lines that EXACTLY match the start/end markers
+  s <- grep("^<!-- RESPONSE-START -->$", x)
+  e <- grep("^<!-- RESPONSE-END -->$", x)
+  if (length(s) != 1 || length(e) != 1 || e <= s) return("")
+  paste(x[(s + 1L):(e - 1L)], collapse = "\n")
+}
+count_words <- function(txt) {
+  # Remove code blocks and inline code before counting
+  txt <- gsub("```[\\s\\S]*?```", " ", txt, perl = TRUE)
+  txt <- gsub("`[^`]*`", " ", txt, perl = TRUE)
+  # Keep letters, numbers, spaces, hyphens, and apostrophes
+  txt <- gsub("[^\\p{L}\\p{N}\\s'-]", " ", txt, perl = TRUE)
+  # Split by whitespace and count non-empty words
+  words <- unlist(strsplit(txt, "\\s+", perl = TRUE))
+  words <- words[nzchar(words)]
+  length(words)
+}
+txt <- get_response_text()
+n <- count_words(txt)
+minw <- as.integer(params$word_min)
+maxw <- as.integer(params$word_max)
+in_range <- n >= minw && n <= maxw
+cat(sprintf("**Word count:** %d  \n", n))
+cat(sprintf("**Required range (%s):** %d–%d words  \n",
+            toupper(params$course), minw, maxw))
+cat(if (in_range) "**Status:** ✅ In range\n" else "**Status:** ❌ Out of range\n")
+```
